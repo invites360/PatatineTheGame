@@ -30,4 +30,4 @@ const CATEGORIES = [
   { key: "party",     label: "Party chips",          emoji: "🎉", hint: "Quanto è da festa?" },
 ];
 
-const BONUS_POINTS = 10;
+const BONUS_POINTS = 30;
