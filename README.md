@@ -28,9 +28,11 @@ Tutti gli oggetti creati hanno il prefisso `gp_` (`gp_chips`, `gp_votes`, `gp_bo
 ### Volti
 I volti in `img/faces/` sono scontornati da `tools/cut_faces.py` (Python + rembg, modello `birefnet-portrait`).
 Per rigenerarli: `pip install "rembg[cpu]" pillow` e poi `python tools/cut_faces.py .`
+Le foto già scontornate su sfondo nero (es. `emanuela_addeo.jpg`) si convertono con `python tools/cut_face_black.py .`
 
 ### Sicurezza
-- La password admin (`Patatine4ever`) sta **solo** nelle funzioni SQL: non è nel codice del sito.
+- La password admin sta **solo** nelle funzioni SQL: non è nel codice del sito.
+- `supabase/schema.sql` contiene la password: per questo è in `.gitignore` e non va pubblicato.
 - La tabella `bonus` non è leggibile dal sito: si vede solo **chi** ha votato, non **a chi**, finché l'admin non rivela.
 - Non c'è login: ognuno sceglie il proprio personaggio (gioco tra amici, si va sulla fiducia).
 
@@ -38,6 +40,13 @@ Per rigenerarli: `pip install "rembg[cpu]" pillow` e poi `python tools/cut_faces
 1. Crea un repository e carica tutti i file.
 2. **Settings → Pages → Deploy from a branch** → `main` / root.
 3. Apri `https://<utente>.github.io/<repo>/` dal telefono.
+
+## App installabile (PWA)
+- `manifest.json` + `sw.js` + icone in `img/icons/` (rigenerabili con `python tools/make_icons.py .`).
+- **Android/Chrome**: nella schermata principale compare il banner "Installa l'app".
+- **iPhone/Safari**: Condividi → "Aggiungi alla schermata Home" (il banner lo spiega).
+- Il service worker tiene in cache i file del gioco (si apre anche offline) ma **non** i dati Supabase, che arrivano sempre dal vivo.
+- Dopo aver pubblicato modifiche, alza `VERSION` in `sw.js` (es. `gp-v2`) così tutti i telefoni scaricano la versione nuova.
 
 ## Punteggio
 - Ogni giocatore vota le patatine degli altri (non le proprie) in 8 categorie, da 1 a 10.

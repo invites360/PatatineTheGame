@@ -43,7 +43,7 @@ img { max-width: 100%; }
 .salsa-top {
   position: sticky; top: 0; z-index: 20;
   background: var(--red);
-  padding: 10px 16px 6px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 6px;
   color: var(--cream);
   display: flex; align-items: center; gap: 10px;
 }
@@ -166,6 +166,27 @@ img { max-width: 100%; }
 .toon-still .zzz { display: none; }
 @keyframes zzz { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--w) * .12), calc(var(--w) * -.3)); } }
 
+/* elfo: la foto ha il cappello altissimo, quindi volto più grande e più in basso */
+.costume-elf .toon-face { width: 88%; top: calc(var(--w) * -.06); }
+/* elfo: alza il regalo e... TAAAAC! */
+.toon-idle.costume-elf .arm-r { animation: taac-arm 1.8s ease-in-out infinite; }
+@keyframes taac-arm { 0%, 35%, 100% { transform: rotate(0); } 50%, 75% { transform: rotate(-38deg); } }
+.bubble-taac {
+  position: absolute; right: -8%; top: 1%; z-index: 4; pointer-events: none;
+  background: #fff; border: 3px solid var(--ink); border-radius: 50%;
+  padding: calc(var(--w) * .035) calc(var(--w) * .06);
+  box-shadow: 2px 3px 0 var(--ink); transform-origin: 15% 100%;
+  animation: taac-pop 1.8s ease-in-out infinite;
+}
+.bubble-taac span { display: block; font-family: var(--title); font-size: calc(var(--w) * .1); line-height: 1; color: #D7262E; letter-spacing: .5px; text-shadow: 1px 1px 0 #1E9E4A; }
+.bubble-taac::after {
+  content: ""; position: absolute; left: 12%; bottom: calc(var(--w) * -.07);
+  border: calc(var(--w) * .045) solid transparent; border-top-color: var(--ink); border-left-color: var(--ink);
+  transform: skewX(-15deg);
+}
+.toon-still .bubble-taac { display: none; }
+@keyframes taac-pop { 0%, 40%, 100% { transform: scale(.85) rotate(-6deg); } 52% { transform: scale(1.18) rotate(4deg); } 64%, 85% { transform: scale(1) rotate(-2deg); } }
+
 .toon-idle { animation: bob 1.4s ease-in-out infinite; }
 .toon-idle .arm-l { animation: wave-l 1.4s ease-in-out infinite; }
 .toon-idle .arm-r { animation: wave-r 1.4s ease-in-out infinite; }
@@ -192,12 +213,12 @@ img { max-width: 100%; }
     repeating-linear-gradient(-55deg, rgba(255,201,60,.18) 0 22px, transparent 22px 44px),
     radial-gradient(circle at 50% 45%, var(--yellow) 0%, var(--orange) 40%, var(--red) 75%, var(--deep) 100%);
 }
-.select-head { text-align: center; padding: 22px 16px 0; }
+.select-head { text-align: center; padding: calc(22px + env(safe-area-inset-top, 0px)) 16px 0; }
 .select-head .title { font-size: 34px; }
 .select-head .blink { font-family: var(--title); color: var(--yellow); font-size: 18px; letter-spacing: 2px; text-shadow: 2px 2px 0 var(--ink); animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .2; } }
 .sound-btn {
-  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%;
+  position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; width: 44px; height: 44px; border-radius: 50%;
   border: 3px solid var(--ink); background: var(--cream); font-size: 20px; box-shadow: var(--shadow); z-index: 5;
 }
 .stage { position: relative; flex: 1; min-height: 380px; touch-action: pan-y; }
@@ -246,6 +267,17 @@ img { max-width: 100%; }
 }
 .tabbar button .ico { font-size: 22px; line-height: 1.2; }
 .tabbar button.on { background: var(--red); opacity: 1; }
+
+/* ---------- BANNER INSTALLA APP ---------- */
+.install {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding: 10px 12px;
+  background: var(--ink); color: var(--cream); border: 3px solid var(--yellow); border-radius: var(--radius);
+}
+.install .ico { font-size: 28px; }
+.install .tx { flex: 1; font-size: 13px; font-weight: 600; line-height: 1.25; }
+.install .tx b { display: block; font-family: var(--title); font-weight: 400; font-size: 17px; color: var(--yellow); letter-spacing: .5px; }
+.install .share { display: inline-block; background: var(--cream); color: #1E88C9; border-radius: 5px; padding: 0 4px; font-weight: 800; }
+.install .x { background: none; border: 0; color: var(--cream); font-size: 18px; padding: 4px; opacity: .7; }
 
 /* ---------- GRIGLIA GIOCATORI ---------- */
 .progress-strip { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }

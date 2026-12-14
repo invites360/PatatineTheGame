@@ -4,7 +4,7 @@
 //  - Supabase (voti, bonus, admin): MAI in cache, sempre dal vivo
 //  Quando pubblichi modifiche importanti, alza VERSION.
 // =============================================================
-const VERSION = "gp-v2";
+const VERSION = "gp-v3";
 const SHELL = [
   "./",
   "index.html",
@@ -26,6 +26,7 @@ const SHELL = [
   "img/faces/Marianna_meta.png",
   "img/faces/Martina_Murat.png",
   "img/faces/Yoel_Federico_Soimer.png",
+  "img/faces/emanuela_addeo.png",
 ];
 // librerie e font da CDN: si possono mettere in cache
 const CDN_HOSTS = ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"];

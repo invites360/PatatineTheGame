@@ -8,6 +8,7 @@ const PLAYER_IDS = [
   "Marianna_meta",
   "Martina_Murat",
   "Yoel_Federico_Soimer",
+  "emanuela_addeo",
 ];
 
 const PLAYERS = PLAYER_IDS.map((id) => ({

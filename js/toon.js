@@ -202,6 +202,32 @@ const COSTUMES = {
       armR: seg(ARM_R, SKIN, 17) + seg(SLEEVE_R, SKY, 24) + hand(HAND_R),
     };
   },
+
+  // Elfo di Babbo Natale: tunica verde a punte, collo rosso, calze a righe, bastoncino, regalo e "TAAAAC"
+  emanuela_addeo: () => {
+    const GR = "#1E9E4A", RD = "#D7262E", GOLD = "#E8B923";
+    const cane = "M28 196 L28 118 Q28 104 16 104 Q4 104 4 116";
+    return {
+      cls: "elf",
+      legs: `<g class="leg leg-l">${seg(LEG_L, RD, 16)}${line("M73 206 h16 M72 222 h16", WHITE, 5)}` +
+              shape("M86 234 L86 246 L58 246 Q44 246 42 232 Q44 224 52 230 Q66 230 86 234 Z", GR) + circ(42, 230, 4, GOLD, "", 2) + `</g>` +
+            `<g class="leg leg-r">${seg(LEG_R, RD, 16)}${line("M112 206 h16 M113 222 h16", WHITE, 5)}` +
+              shape("M114 234 L114 246 L142 246 Q156 246 158 232 Q156 224 148 230 Q134 230 114 234 Z", GR) + circ(158, 230, 4, GOLD, "", 2) + `</g>`,
+      torso: shape("M52 42 Q100 26 148 42 L152 170 L160 198 L140 188 L124 204 L108 190 L92 204 L76 190 L60 204 L40 198 L48 170 Z", GR) +
+        rect(49, 146, 102, 16, "#2A1A12", 3) + rect(88, 142, 24, 24, GOLD, 3) + rect(94, 148, 12, 12, "#2A1A12", 2) +
+        shape("M56 44 Q100 30 144 44 L136 64 L122 54 L111 68 L100 56 L89 68 L78 54 L64 64 Z", RD) +
+        circ(100, 88, 4.5, GOLD, "", 2) + circ(100, 112, 4.5, GOLD, "", 2) +
+        line("M50 176 L150 176", RD, 4),
+      armL: seg(ARM_L, GR, 21) + seg("M29 118 L28 126", RD, 26) +
+        `<g class="cane"><path d="${cane}" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>` +
+        `<path d="${cane}" fill="none" stroke="${WHITE}" stroke-width="6" stroke-linecap="round"/>` +
+        `<path d="${cane}" fill="none" stroke="${RD}" stroke-width="6" stroke-dasharray="6 6"/></g>` + hand(HAND_L),
+      armR: seg(ARM_R, GR, 21) + seg("M171 118 L172 126", RD, 26) + hand(HAND_R) +
+        `<g class="gift">${rect(156, 136, 34, 30, RD, 3)}${line("M173 136 v30 M156 151 h34", GOLD, 5)}` +
+        `${ell(165, 131, 8, 5, GOLD)}${ell(181, 131, 8, 5, GOLD)}${circ(173, 133, 3.5, GOLD, "", 2)}</g>`,
+      extra: `<div class="bubble-taac"><span>TAAAAC</span></div>`,
+    };
+  },
 };
 
 // costume di riserva per eventuali nuovi giocatori
